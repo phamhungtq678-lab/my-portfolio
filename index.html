@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {},
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+
+      .fade-in.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease, scale 0.3s ease;
+      }
+
+      .hover-card:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(34, 211, 238, 0.18);
+      }
+
+      .toast {
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        pointer-events: none;
+      }
+
+      .toast.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+    <!-- NAVBAR -->
+    <header class="fixed inset-x-0 top-0 z-40 bg-white/0 backdrop-blur-sm dark:bg-transparent">
+      <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+        <a href="#home" class="text-lg font-semibold text-slate-900 dark:text-white">Phạm Quốc Hưng</a>
+
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="text-sm text-slate-700 dark:text-slate-300 hover:text-cyan-400">Home</a>
+          <a href="#about" class="text-sm text-slate-700 dark:text-slate-300 hover:text-cyan-400">About</a>
+          <a href="#projects" class="text-sm text-slate-700 dark:text-slate-300 hover:text-cyan-400">Projects</a>
+          <a href="#algorithm-practice" class="text-sm text-slate-700 dark:text-slate-300 hover:text-cyan-400">Skills</a>
+          <a href="#contact" class="text-sm text-slate-700 dark:text-slate-300 hover:text-cyan-400">Contact</a>
+        </nav>
+
+        <div class="md:hidden">
+          <button id="navToggle" aria-label="Toggle navigation" class="p-2 rounded-md text-slate-700 dark:text-slate-300 hover:bg-slate-100/50 dark:hover:bg-slate-800/60">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden bg-white/5 dark:bg-slate-900/90">
+        <div class="px-6 pb-4 flex flex-col gap-3">
+          <a href="#home" class="text-sm text-slate-700 dark:text-slate-300">Home</a>
+          <a href="#about" class="text-sm text-slate-700 dark:text-slate-300">About</a>
+          <a href="#projects" class="text-sm text-slate-700 dark:text-slate-300">Projects</a>
+          <a href="#algorithm-practice" class="text-sm text-slate-700 dark:text-slate-300">Skills</a>
+          <a href="#contact" class="text-sm text-slate-700 dark:text-slate-300">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="fixed right-4 top-4 z-50">
+      <button
+        id="themeToggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-100 shadow-lg backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-slate-800 dark:border-slate-300 dark:bg-slate-50/80 dark:text-slate-900 dark:hover:bg-slate-100"
+      >
+        <i id="themeIconLight" class="fa-solid fa-sun text-lg"></i>
+        <i id="themeIconDark" class="fa-solid fa-moon hidden text-lg"></i>
+      </button>
+    </nav>
+
+    <main>
+      <section id="home" class="fade-in flex min-h-screen items-center bg-gradient-to-br from-slate-100 via-white to-slate-200 px-6 py-16 sm:px-8 lg:px-12 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800">
+        <div class="mx-auto w-full max-w-7xl">
+          <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <header class="hover-card rounded-3xl space-y-6 text-center text-slate-900 lg:text-left dark:text-slate-100">
+              <p class="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-400">
+                Hello, I’m
+              </p>
+              <h1 class="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl transition-transform duration-300 ease-out hover:scale-105">
+                Phạm Quốc Hưng
+              </h1>
+              <h2 class="text-2xl font-semibold text-slate-700 sm:text-3xl dark:text-slate-300">
+                First-year IT Student
+              </h2>
+              <p class="mx-auto max-w-xl text-lg leading-8 text-slate-600 lg:mx-0 dark:text-slate-400">
+                I’m building my future in technology through curiosity, learning,
+                and practical projects that help people every day.
+              </p>
+              <div class="flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
+                <a
+                  href="#projects"
+                  class="rounded-full bg-cyan-500 px-6 py-3 text-center font-semibold text-slate-950 transition hover:bg-cyan-400"
+                >
+                  View Projects
+                </a>
+                <a
+                  id="cvButton"
+                  href="#"
+                  class="rounded-full border border-slate-300 px-6 py-3 text-center font-semibold text-slate-900 transition hover:border-cyan-400 hover:text-cyan-600 dark:border-slate-600 dark:text-slate-100 dark:hover:text-cyan-300"
+                >
+                  Download CV
+                </a>
+              </div>
+              <div
+                id="toast"
+                class="toast fixed bottom-20 left-1/2 -translate-x-1/2 rounded-lg border border-slate-300 bg-white px-6 py-4 text-center text-slate-900 shadow-lg dark:border-cyan-400/30 dark:bg-slate-800 dark:text-slate-100"
+              >
+                CV is not available yet, coming soon!
+              </div>
+            </header>
+
+            <div class="flex justify-center lg:justify-end">
+              <div class="hover-card overflow-hidden rounded-full border-4 border-cyan-400/50 shadow-2xl shadow-cyan-500/20 sm:h-80 sm:w-80 lg:h-96 lg:w-96">
+                <img
+                  src="hung.jpg"
+                  alt="Phạm Quốc Hưng"
+                  class="h-72 w-72 object-cover sm:h-80 sm:w-80 lg:h-96 lg:w-96"
+                  style="object-position: center 5%"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="fade-in bg-slate-100 px-6 py-16 sm:px-8 lg:px-12 dark:bg-slate-900">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="flex justify-center lg:justify-start">
+              <div class="hover-card w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/70 dark:border-slate-700 dark:bg-slate-800 dark:shadow-cyan-500/10">
+                <svg viewBox="0 0 320 220" class="w-full rounded-2xl" aria-label="Student learning illustration">
+                  <rect width="320" height="220" rx="24" fill="#111827" />
+                  <rect x="44" y="58" width="232" height="114" rx="16" fill="#1f2937" />
+                  <rect x="68" y="82" width="96" height="64" rx="8" fill="#38bdf8" />
+                  <rect x="180" y="82" width="72" height="20" rx="8" fill="#e2e8f0" />
+                  <rect x="180" y="108" width="54" height="14" rx="7" fill="#94a3b8" />
+                  <circle cx="246" cy="144" r="16" fill="#f8fafc" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="hover-card rounded-3xl space-y-6 text-center lg:text-left">
+              <h2 class="text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">About Me</h2>
+              <p class="text-lg leading-8 text-slate-600 dark:text-slate-300">
+                I’m a first-year IT student who enjoys learning how technology can
+                solve real problems in a simple and meaningful way.
+              </p>
+              <p class="text-lg leading-8 text-slate-600 dark:text-slate-300">
+                I love exploring new ideas, improving my skills, and turning small
+                concepts into useful projects.
+              </p>
+
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 transition-transform duration-300 ease-out hover:scale-105 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800/70">
+                <h3 class="mb-4 text-xl font-semibold text-cyan-400">My Journey</h3>
+                <div class="flex flex-col gap-8 sm:flex-row sm:justify-between sm:gap-4">
+                  <div class="flex flex-col items-center text-center sm:flex-1">
+                    <span class="mb-2 rounded-full bg-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-200">Start Learning</span>
+                    <p class="mb-2 text-xs text-slate-500 dark:text-slate-400">(2025)</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Started learning fundamental programming languages such as C/C++ and Python. Then moved on to markup languages like HTML and CSS. Planning to learn JavaScript next.</p>
+                  </div>                                                        
+                  <div class="flex flex-col items-center text-center sm:flex-1">
+                    <span class="mb-2 rounded-full bg-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-200">First Project</span>
+                    <p class="mb-2 text-xs text-slate-500 dark:text-slate-400">(2026)</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Built and deployed up Github my first Blog  project</p>
+                  </div>
+                  <div class="flex flex-col items-center text-center sm:flex-1">
+                    <span class="mb-2 rounded-full bg-slate-200 px-4 py-2 text-sm font-medium text-slate-700 dark:bg-slate-700 dark:text-slate-200">Now</span>
+                    <p class="mb-2 text-xs text-slate-500 dark:text-slate-400">(2026)</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Building this portfolio and learning modern frontend tools</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="fade-in bg-slate-50 px-6 py-16 sm:px-8 lg:px-12 dark:bg-slate-950">
+        <div class="mx-auto max-w-7xl">
+          <h2 class="mb-12 text-center text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">Projects</h2>
+          <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div class="hover-card overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg transition dark:border-slate-700 dark:bg-slate-800">
+              <img
+                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=60"
+                alt="Project screenshot"
+                class="h-48 w-full object-cover"
+              />
+              <div class="p-6">
+                <h3 class="mb-2 text-xl font-bold text-cyan-400">My Blog</h3>
+                <p class="mb-4 text-sm text-slate-600 dark:text-slate-300">
+                  Some informations relate to me .
+                </p>
+                <a
+                  href="https://github.com/phamhungtq678-lab/personal-blog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-block rounded-full bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+                >
+                  View on GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+      <section id="algorithm-practice" class="fade-in bg-slate-50 px-6 py-16 sm:px-8 lg:px-12 dark:bg-slate-950 dark:text-slate-100">
+        <div class="mx-auto max-w-7xl">
+          <h2 class="mb-4 text-center text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">Algorithm Practice</h2>
+          <p class="mx-auto mb-10 max-w-2xl text-center text-slate-600 dark:text-slate-400">
+            Alongside my completed projects, this is where I keep track of my algorithm practice journey.
+          </p>
+          <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <article class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm transition-transform duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-cyan-400 dark:border-slate-700 dark:bg-slate-900/95">
+              <div class="mb-4 flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-semibold text-cyan-300">Data Structures & Algorithms</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-400">including kinds of Algorithms such as Array&Hashing,Two Pointers,Binary-search.</p>
+                </div>
+                <span class="rounded-full bg-slate-100/80 px-3 py-1 text-xs font-semibold text-slate-900 dark:bg-slate-800 dark:text-cyan-300">Neetcode Web</span>
+              </div>
+              <div class="mb-5 flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-400">
+                <span class="rounded-full bg-slate-100/80 px-3 py-1 text-slate-900 dark:bg-slate-800 dark:text-slate-300">Solved: 8</span>
+                <span class="rounded-full bg-slate-100/80 px-3 py-1 text-slate-900 dark:bg-slate-800 dark:text-slate-300">Language: C++</span>
+              </div>
+              <a
+                href="https://github.com/phamhungtq678-lab/neetcode-submissions/tree/main/Data%20Structures%20%26%20Algorithms"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block rounded-full bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+              >
+                View on GitHub
+              </a>
+            </article>
+
+            <article class="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm transition-transform duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-cyan-400 dark:border-slate-700 dark:bg-slate-900/95">
+              <div class="mb-4 flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-semibold text-cyan-300">leetcode_solution</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-400">some prolems in leetcode web</p>
+                </div>
+                <span class="rounded-full bg-slate-100/80 px-3 py-1 text-xs font-semibold text-slate-900 dark:bg-slate-800 dark:text-cyan-300">Leetcode Web</span>
+              </div>
+              <div class="mb-5 flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-400">
+                <span class="rounded-full bg-slate-100/80 px-3 py-1 text-slate-900 dark:bg-slate-800 dark:text-slate-300">Solved: over 20 but push(2)</span>
+                <span class="rounded-full bg-slate-100/80 px-3 py-1 text-slate-900 dark:bg-slate-800 dark:text-slate-300">Language: C/C++</span>
+              </div>
+              <a
+                href="https://github.com/phamhungtq678-lab/leetcode_solution/tree/master/OneDrive/leetcode_solution"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block rounded-full bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+              >
+                View on GitHub
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact" class="border-t border-slate-800 bg-slate-950/95 text-slate-300 min-h-[260px]">
+        <div class="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-16 sm:px-8 lg:flex-row lg:items-start lg:justify-between">
+          <div class="max-w-md text-center lg:text-left">
+            <p class="text-xl font-semibold text-white">Phạm Quốc Hưng</p>
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+              Building my future in tech, one project at a time.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center gap-4 text-center lg:items-end lg:text-right">
+            <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Connect with me</p>
+            <div class="flex items-center justify-center gap-4">
+              <a
+                href="https://github.com/phamhungtq678-lab"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full p-2 text-slate-400 transition duration-200 hover:text-slate-200 hover:bg-slate-900/70"
+                aria-label="GitHub"
+              >
+                <i class="fa-brands fa-github text-lg"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/?locale=vi_VN"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full p-2 text-slate-400 transition duration-200 hover:text-slate-200 hover:bg-slate-900/70"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f text-lg"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/devper01/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full p-2 text-slate-400 transition duration-200 hover:text-slate-200 hover:bg-slate-900/70"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram text-lg"></i>
+              </a>
+              <a
+                href="mailto:phamhungtq678@gmail.com"
+                class="rounded-full p-2 text-slate-400 transition duration-200 hover:text-slate-200 hover:bg-slate-900/70"
+                aria-label="Email"
+              >
+                <i class="fa-solid fa-envelope text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-800/60 py-6">
+          <p class="mx-auto max-w-7xl px-6 text-center text-xs text-slate-500 sm:px-8">
+            © 2026 Phạm Quốc Hưng. All rights reserved.
+          </p>
+        </div>
+      </footer>
+
+    <script>
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIconLight = document.getElementById('themeIconLight');
+      const themeIconDark = document.getElementById('themeIconDark');
+
+      const applyTheme = (theme) => {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        themeIconLight.classList.toggle('hidden', !isDark);
+        themeIconDark.classList.toggle('hidden', isDark);
+        themeToggle.setAttribute(
+          'aria-label',
+          isDark ? 'Switch to light mode' : 'Switch to dark mode'
+        );
+        localStorage.setItem('theme', theme);
+      };
+
+      const storedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(storedTheme || (systemPrefersDark ? 'dark' : 'light'));
+
+      themeToggle.addEventListener('click', () => {
+        const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+
+      // Mobile nav toggle
+      const navToggle = document.getElementById('navToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('show');
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll('.fade-in').forEach((element) => {
+        observer.observe(element);
+      });
+
+      // Toast notification for CV button
+      const cvButton = document.getElementById('cvButton');
+      const toast = document.getElementById('toast');
+
+      cvButton.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        // Show toast
+        toast.classList.add('show');
+
+        // Hide toast after 2 seconds
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
